@@ -1,10 +1,12 @@
 package edu.pe.cibertec.ciberbank.stepdefinitions;
 
+import edu.pe.cibertec.ciberbank.drivers.DriverFactory;
 import edu.pe.cibertec.ciberbank.questions.TextoDe;
 import edu.pe.cibertec.ciberbank.tasks.EsperarLaPantallaDeLogin;
 import edu.pe.cibertec.ciberbank.tasks.IniciarSesion;
 import edu.pe.cibertec.ciberbank.userinterface.DashboardScreen;
 import edu.pe.cibertec.ciberbank.userinterface.LoginScreen;
+import io.appium.java_client.android.AndroidDriver;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.es.Cuando;
@@ -21,13 +23,23 @@ import static org.hamcrest.Matchers.is;
 
 public class LoginStepDefinitions {
 
+    private AndroidDriver driver;
+
     @Before
-    public void preparaEscenario() {
+    public void preparaEscenario() throws Exception {
+        // Inicializa el driver de Appium
+        driver = DriverFactory.getDriver();
+
+        // Inicializa el escenario de actores de Serenity
         OnStage.setTheStage(new OnlineCast());
     }
 
     @After
     public void cierraEscenario() {
+        // Cierra el driver de Appium
+        DriverFactory.quitDriver();
+
+        // Cierra el escenario de actores
         OnStage.drawTheCurtain();
     }
 

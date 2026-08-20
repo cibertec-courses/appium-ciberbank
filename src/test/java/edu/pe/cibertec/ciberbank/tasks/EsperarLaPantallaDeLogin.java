@@ -8,8 +8,8 @@ import net.serenitybdd.screenplay.waits.WaitUntil;
 import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisible;
 
 /**
- * El splash dura 2 segundos antes de dar paso al login. Se resuelve con una espera
- * explicita, nunca con una pausa fija.
+ * El splash dura 2 segundos antes de dar paso al login.
+ * Se resuelve con una espera explícita, nunca con una pausa fija.
  */
 public class EsperarLaPantallaDeLogin implements Task {
 
@@ -22,7 +22,8 @@ public class EsperarLaPantallaDeLogin implements Task {
     @Override
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
-                WaitUntil.the(LoginScreen.CAMPO_USUARIO, isVisible())
+                // 🔹 Se cambió CAMPO_USUARIO por INP_USUARIO (coincide con LoginScreen.java)
+                WaitUntil.the(LoginScreen.INP_USUARIO, isVisible())
                         .forNoMoreThan(SEGUNDOS_MAXIMO).seconds()
         );
     }

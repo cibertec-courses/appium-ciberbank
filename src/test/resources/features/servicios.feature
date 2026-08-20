@@ -13,3 +13,24 @@ Característica: Pago de servicios
     Y la deuda mostrada debería ser "S/ 89.50"
     Cuando paga el recibo y acepta la confirmación
     Entonces debería ver el mensaje "Pago realizado correctamente"
+
+  @servicios
+  Escenario: Pago con saldo insuficiente
+    Cuando selecciona la empresa "Agua de Lima"
+    Y consulta el suministro "98765432"
+    Entonces debería ver el titular "Jaime Pretell"
+    Y la deuda mostrada debería ser "S/ 5,000.00"
+    Cuando paga el recibo y acepta la confirmación
+    Entonces debería ver el mensaje de error "Saldo insuficiente"
+
+  @servicios
+  Esquema del escenario: Pagos inválidos
+    Cuando selecciona la empresa "<empresa>"
+    Y consulta el suministro "<suministro>"
+    Entonces debería ver el mensaje de error "<mensaje>"
+
+    Ejemplos:
+      | empresa     | suministro | mensaje                          |
+      |             | 12345678   | La empresa es obligatoria        |
+      | Luz del Sur |            | El suministro es obligatorio     |
+      | Luz del Sur | ABCD1234   | El suministro debe ser numérico  |

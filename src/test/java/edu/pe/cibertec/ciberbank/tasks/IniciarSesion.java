@@ -23,8 +23,10 @@ public class IniciarSesion implements Task {
     @Override
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
-                Enter.theValue(usuario).into(LoginScreen.CAMPO_USUARIO),
-                Enter.theValue(clave).into(LoginScreen.CAMPO_CLAVE),
+                // 🔹 Se cambió CAMPO_USUARIO → INP_USUARIO
+                Enter.theValue(usuario).into(LoginScreen.INP_USUARIO),
+                // 🔹 Se cambió CAMPO_CLAVE → INP_CLAVE
+                Enter.theValue(clave).into(LoginScreen.INP_CLAVE),
                 OcultarTeclado.siEstaAbierto(),
                 Click.on(LoginScreen.BOTON_INGRESAR)
         );
