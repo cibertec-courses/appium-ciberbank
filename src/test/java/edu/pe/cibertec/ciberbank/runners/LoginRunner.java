@@ -6,17 +6,22 @@ import org.junit.platform.suite.api.SelectClasspathResource;
 import org.junit.platform.suite.api.Suite;
 
 import static io.cucumber.junit.platform.engine.Constants.GLUE_PROPERTY_NAME;
+import static io.cucumber.junit.platform.engine.Constants.PLUGIN_PROPERTY_NAME;
 
+/**
+ * Runner para ejecutar los escenarios de login.
+ * Genera reporte Serenity en paralelo.
+ */
 @Suite
 @IncludeEngines("cucumber")
-@SelectClasspathResource("features")
+@SelectClasspathResource("features/login.feature") // 🔹 Ajustado: apunta solo al feature de login
 @ConfigurationParameter(
         key = GLUE_PROPERTY_NAME,
-        value = "edu.pe.cibertec.ciberbank.stepdefinitions"
+        value = "edu.pe.cibertec.ciberbank.stepdefinitions" // 🔹 Ajustado: tu paquete real de StepDefinitions
 )
 @ConfigurationParameter(
-        key = "cucumber.plugin",
-        value = "io.cucumber.core.plugin.SerenityReporterParallel"
+        key = PLUGIN_PROPERTY_NAME,
+        value = "pretty, io.cucumber.core.plugin.SerenityReporterParallel"
 )
 public class LoginRunner {
 }

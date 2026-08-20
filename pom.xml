@@ -34,7 +34,6 @@
 
     <dependencyManagement>
         <dependencies>
-            <!-- Alinea todos los artefactos de Selenium que arrastran Serenity y Appium. -->
             <dependency>
                 <groupId>org.seleniumhq.selenium</groupId>
                 <artifactId>selenium-bom</artifactId>
@@ -61,7 +60,6 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Actor.can(BrowseTheApplication.with(driver)), Target, Click, Enter, Text... -->
         <dependency>
             <groupId>net.serenity-bdd</groupId>
             <artifactId>serenity-screenplay-webdriver</artifactId>
@@ -76,7 +74,6 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Validaciones expresivas: Ensure.that(...).isEqualTo(...) -->
         <dependency>
             <groupId>net.serenity-bdd</groupId>
             <artifactId>serenity-ensure</artifactId>
@@ -115,7 +112,6 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- @Suite + @IncludeEngines("cucumber") en la clase Runner -->
         <dependency>
             <groupId>org.junit.platform</groupId>
             <artifactId>junit-platform-suite</artifactId>
@@ -130,11 +126,6 @@
             <scope>test</scope>
         </dependency>
 
-        <!--
-          Serenity necesita JUnit 4 en el classpath para resolver los "Esquema del
-          escenario": sin el, cada fila de Ejemplos falla con
-          ClassNotFoundException: org.junit.runners.ParentRunner
-        -->
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
@@ -149,6 +140,19 @@
             <version>3.26.3</version>
             <scope>test</scope>
         </dependency>
+
+        <!-- ============================== JNA para Windows ====================== -->
+        <dependency>
+            <groupId>net.java.dev.jna</groupId>
+            <artifactId>jna</artifactId>
+            <version>5.13.0</version>
+        </dependency>
+
+        <dependency>
+            <groupId>net.java.dev.jna</groupId>
+            <artifactId>jna-platform</artifactId>
+            <version>5.13.0</version>
+        </dependency>
     </dependencies>
 
     <build>
@@ -162,10 +166,6 @@
                 </configuration>
             </plugin>
 
-            <!--
-              Las pruebas no corren en surefire: son de integracion (necesitan emulador
-              y servidor de Appium levantados) y las ejecuta failsafe en la fase verify.
-            -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
@@ -185,14 +185,14 @@
                     </includes>
                     <systemPropertyVariables>
                         <tags>${tags}</tags>
+                        <!-- Configuración de reportes Cucumber -->
+                        <cucumber.plugin>
+                            pretty,
+                            json:target/cucumber/report.json,
+                            html:target/cucumber/report.html,
+                            junit:target/cucumber/report.xml
+                        </cucumber.plugin>
                     </systemPropertyVariables>
-                    <!--
-                      El cliente HTTP de Selenium abre un Selector y en Windows el JDK lo
-                      implementa con un socket AF_UNIX creado dentro de %TEMP%. Si esa carpeta
-                      bloquea los sockets AF_UNIX aparece:
-                        IOException: Unable to establish loopback connection
-                      Se redirige esa ruta a target/ para que la sesion de Appium pueda crearse.
-                    -->
                     <argLine>-Djdk.net.unixdomain.tmpdir=${project.build.directory}</argLine>
                 </configuration>
                 <executions>
@@ -205,7 +205,6 @@
                 </executions>
             </plugin>
 
-            <!-- Genera el reporte HTML en target/site/serenity/index.html -->
             <plugin>
                 <groupId>net.serenity-bdd.maven.plugins</groupId>
                 <artifactId>serenity-maven-plugin</artifactId>

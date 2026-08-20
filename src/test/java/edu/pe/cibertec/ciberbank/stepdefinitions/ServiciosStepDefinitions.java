@@ -32,6 +32,7 @@ public class ServiciosStepDefinitions {
                 AbrirPagoDeServicio.desdeElDashboard()
         );
     }
+
     @Cuando("selecciona la empresa {string}")
     public void selecciona_la_empresa(String empresa) {
         theActorInTheSpotlight().attemptsTo(
